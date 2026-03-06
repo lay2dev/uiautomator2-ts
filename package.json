@@ -1,0 +1,62 @@
+{
+  "name": "@uiautomator2/typescript-device",
+  "version": "1.0.0",
+  "description": "TypeScript client for uiautomator2 JSON-RPC automation",
+  "private": false,
+  "license": "MIT",
+  "author": "uiautomator2-ts contributors",
+  "homepage": "https://github.com/<your-org>/uiautomator2-ts#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/<your-org>/uiautomator2-ts.git"
+  },
+  "bugs": {
+    "url": "https://github.com/<your-org>/uiautomator2-ts/issues"
+  },
+  "keywords": [
+    "uiautomator2",
+    "android",
+    "automation",
+    "json-rpc",
+    "typescript"
+  ],
+  "main": "dist/cjs/index.js",
+  "module": "dist/esm/index.js",
+  "types": "dist/esm/index.d.ts",
+  "files": [
+    "dist/**/*",
+    "README.md",
+    "LICENSE"
+  ],
+  "exports": {
+    ".": {
+      "types": "./dist/esm/index.d.ts",
+      "import": "./dist/esm/index.js",
+      "require": "./dist/cjs/index.js"
+    }
+  },
+  "scripts": {
+    "build": "npm run build:esm && npm run build:cjs",
+    "build:esm": "tsc",
+    "build:cjs": "tsc -p tsconfig.cjs.json",
+    "typecheck": "tsc --noEmit",
+    "clean": "rm -rf dist",
+    "prepack": "npm run clean && npm run build"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "sideEffects": false,
+  "publishConfig": {
+    "access": "public"
+  },
+  "dependencies": {
+    "@xmldom/xmldom": "^0.8.10",
+    "jpeg-js": "^0.4.4",
+    "xpath": "^0.0.34"
+  },
+  "devDependencies": {
+    "@types/node": "^22.10.0",
+    "typescript": "^5.4.0"
+  }
+}
